@@ -1,0 +1,6 @@
+happy(X) :- has_children(X).
+
+has_children(X) :- father(X, _).
+has_children(X) :- mother(X, _).
+
+has_children(X) :- parent(X, _).

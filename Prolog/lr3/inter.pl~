@@ -1,0 +1,21 @@
+ % empty: + S = S
+union_set([], S, S) :- !.
+union_set([H|T], S, U) :-
+    union_set(T, S, U1),
+    add_set(H, U1, U).
+
+ % empty
+intersection_set([], _, []) :- !.
+intersection_set([H|T1], S, [H|T2]) :-
+    member_set(H, S), !,
+    intersection_set(T1, S, T2).
+intersection_set([_|T], S, S1) :-
+    intersection_set(T, S, S1).
+
+ % 1 is empty, “-“ - pusto
+difference_set([], _, []) :- !.
+difference_set([H|T], S, S1) :-
+    member_set(H, S), !,
+    difference_set(T, S, S1).
+difference_set([H|T1], S, [H|T2]) :-
+    difference_set(T1, S, T2).

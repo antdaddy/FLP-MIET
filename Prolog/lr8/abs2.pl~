@@ -1,0 +1,5 @@
+abs(X, Abs) :-
+    X >= 0, !,
+    Abs = X.
+abs(X, Abs) :-
+    Abs is -X.

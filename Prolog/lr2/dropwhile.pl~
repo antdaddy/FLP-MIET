@@ -1,0 +1,9 @@
+dropwhile(_, [], []) :- !.
+
+dropwhile(Pred, [X|Y], Rest) :-
+    call(Pred, X),
+    !,
+    dropwhile(Pred, Y, Rest).
+
+fun2(X):-X<10.
+dropwhile(_, List, List).

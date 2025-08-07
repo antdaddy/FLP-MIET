@@ -1,0 +1,27 @@
+dad(alex, liza). % отец = dad
+dad(alex, fedor).
+mom(ann, liza).  % мать = mom
+mom(ann, fedor).
+mom(liza, den).
+
+parent(X, Y) :- dad(X, Y). % родитель = parent
+parent(X, Y) :- mom(X, Y).
+
+% ѕредок_потомок = ancestor_descendant
+ancestor_descendant(X, Y) :- parent(X, Y).
+ancestor_descendant(X, Y) :-
+    parent(X, Z),
+    ancestor_descendant(Z, Y).
+
+
+% список = list
+list([1, 2, 3, 4]).
+list([red, blue, orange, green]).
+list([x, y, z, a]).
+
+my_last(List, Last) :-
+    list(List),
+    last(List, Last).
+last([X], X).
+last([_ | T], X) :-
+    last(T, X).
